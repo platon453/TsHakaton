@@ -1,8 +1,7 @@
 import { z } from 'zod'
 
-// Схема валидации для бронирования
 export const bookingSchema = z.object({
-  // Контактные данные
+  
   name: z
     .string()
     .min(2, 'Имя должно содержать минимум 2 символа')
@@ -17,7 +16,7 @@ export const bookingSchema = z.object({
     .email('Неверный формат email')
     .min(1, 'Email обязателен'),
 
-  // Билеты
+  
   tickets: z.object({
     adult: z.number().min(0).max(10),
     child: z.number().min(0).max(10),

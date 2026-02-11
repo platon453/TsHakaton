@@ -62,12 +62,15 @@ export async function POST(request: NextRequest) {
           email: body.user.email,
         },
       })
+      
+    
 
-      // 2. Создаем бронирование
+      // 2. Создаем бронированиеa
       const booking = await tx.booking.create({
         data: {
           userId: user.id,
           slotId: body.slotId,
+          customerName: body.user.name, // Сохраняем имя клиента на момент создания заявки
           adultTickets: body.tickets.adult,
           childTickets: body.tickets.child,
           infantTickets: body.tickets.infant,
@@ -120,7 +123,7 @@ export async function POST(request: NextRequest) {
         amount: Number(result.totalAmount),
         clientEmail: result.user.email,
         clientPhone: result.user.phone,
-        clientName: result.user.name,
+        clientName: result.customerName,
       })
 
       paymentLink = paymentResponse.url
@@ -142,7 +145,7 @@ export async function POST(request: NextRequest) {
       try {
         // Создаем или обновляем контакт
         const contact = await amocrm.createOrUpdateContact({
-          name: result.user.name,
+          name: result.customerName,
           phone: result.user.phone,
           email: result.user.email,
         })
@@ -216,6 +219,7 @@ export async function POST(request: NextRequest) {
         adultTickets: updatedBooking!.adultTickets,
         childTickets: updatedBooking!.childTickets,
         infantTickets: updatedBooking!.infantTickets,
+        customerName: updatedBooking!.customerName,
         paymentLink: updatedBooking!.paymentLink || '',
         slot: {
           date: updatedBooking!.slot.date.toISOString().split('T')[0],
@@ -268,6 +272,7 @@ export async function GET(request: NextRequest) {
       adultTickets: booking.adultTickets,
       childTickets: booking.childTickets,
       infantTickets: booking.infantTickets,
+      customerName: booking.customerName,
       createdAt: booking.createdAt.toISOString(),
       paidAt: booking.paidAt?.toISOString() || null,
       slot: {

@@ -79,7 +79,7 @@ export default async function BookingsPage() {
                         </div>
                         <div className="flex-1">
                           <div className="flex items-center gap-2 mb-2">
-                            <p className="font-bold text-lg">{booking.user.name}</p>
+                            <p className="font-bold text-lg">{booking.customerName}</p>
                             <span className="text-xs font-mono text-secondary">
                               #{booking.id.slice(0, 8)}
                             </span>

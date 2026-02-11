@@ -15,6 +15,7 @@ interface Booking {
   adultTickets: number
   childTickets: number
   infantTickets: number
+  customerName: string
   paymentLink: string
   slot: {
     date: string
@@ -222,7 +223,7 @@ export default function PaymentPage({ params }: { params: { bookingId: string } 
               <div className="space-y-4">
                 <h3 className="font-bold text-xl">Контактная информация:</h3>
                 <div className="glass rounded-2xl p-6 space-y-3">
-                  <div className="flex justify-between"><span className="text-secondary">Имя:</span><strong>{booking.user.name}</strong></div>
+                  <div className="flex justify-between"><span className="text-secondary">Имя:</span><strong>{booking.customerName}</strong></div>
                   <div className="flex justify-between"><span className="text-secondary">Телефон:</span><strong>{booking.user.phone}</strong></div>
                   <div className="flex justify-between"><span className="text-secondary">Email:</span><strong>{booking.user.email}</strong></div>
                 </div>

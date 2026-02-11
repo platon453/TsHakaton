@@ -51,9 +51,7 @@ class PayKeeperClient {
     return `Basic ${base64Credentials}`
   }
 
-  /**
-   * Создание ссылки на оплату (по логике из pykeeperGen.py)
-   */
+ 
   async createPayment(params: CreatePaymentParams): Promise<PaymentResponse> {
     const {
       orderId,
@@ -66,7 +64,7 @@ class PayKeeperClient {
     console.log(this.config.server);
     console.log("Я люблю жс");
     try {
-      // Шаг 1: Получение токена безопасности
+     
       const tokenResponse = await fetch(`${this.config.server}/info/settings/token/`, {
         method: 'GET',
         headers: {
@@ -87,7 +85,6 @@ class PayKeeperClient {
 
       const token = tokenData.token
 
-      // Шаг 2: Создание счёта (invoice)
       const paymentData = new URLSearchParams({
         pay_amount: amount.toFixed(2),
         clientid: clientName,
@@ -138,9 +135,7 @@ class PayKeeperClient {
     }
   }
 
-  /**
-   * Проверка статуса оплаты (по логике из pykeeperCheckPay.py)
-   */
+  
   async checkPaymentStatus(invoiceId: string): Promise<PaymentStatus> {
     try {
       const response = await fetch(
@@ -180,24 +175,18 @@ class PayKeeperClient {
   }
 
 
-  /**
-   * Проверка подписи webhook от PayKeeper
-   */
   verifyWebhookSignature(data: Record<string, any>, signature: string): boolean {
-    // В DEMO режиме пропускаем проверку
+
     if (this.config.mode === 'demo') {
       console.log('📝 PayKeeper DEMO: пропускаем проверку подписи webhook')
       return true
     }
 
-    // TODO: Реализовать проверку подписи для production
-    // Обычно это MD5 или SHA256 хеш от конкатенации параметров + secret
+    
+    
     return true
   }
 
-  /**
-   * Обработка данных webhook
-   */
   parseWebhookData(formData: FormData): {
     orderId: string
     status: string

@@ -140,7 +140,7 @@ export default async function AdminDashboard() {
                       <Users className="h-5 w-5 text-primary" />
                     </div>
                     <div>
-                      <p className="font-semibold text-lg">{booking.user.name}</p>
+                      <p className="font-semibold text-lg">{booking.customerName}</p>
                       <div className="flex items-center gap-2 text-sm text-secondary mt-1">
                         <Clock className="h-3 w-3" />
                         <span>

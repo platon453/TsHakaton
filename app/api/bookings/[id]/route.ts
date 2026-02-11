@@ -32,6 +32,7 @@ export async function GET(
       adultTickets: booking.adultTickets,
       childTickets: booking.childTickets,
       infantTickets: booking.infantTickets,
+      customerName: booking.customerName,
       paymentLink: booking.paymentLink,
       createdAt: booking.createdAt.toISOString(),
       paidAt: booking.paidAt?.toISOString() || null,

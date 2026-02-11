@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
       amount: Number(booking.totalAmount),
       clientEmail: booking.user.email,
       clientPhone: booking.user.phone,
-      clientName: booking.user.name,
+      clientName: booking.customerName,
       serviceName: `Экскурсия на ферму альпак - ${new Date(booking.slot.date).toLocaleDateString('ru-RU')} в ${booking.slot.time}`,
     })
 

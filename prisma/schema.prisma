@@ -69,6 +69,7 @@ model Booking {
   user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   slotId        String
   slot          Slot          @relation(fields: [slotId], references: [id], onDelete: Cascade)
+  customerName  String        // Имя клиента на момент создания заявки
   adultTickets  Int           @default(0)
   childTickets  Int           @default(0)
   infantTickets Int           @default(0)

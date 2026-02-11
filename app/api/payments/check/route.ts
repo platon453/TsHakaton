@@ -63,7 +63,7 @@ export async function POST(request: NextRequest) {
             await emailClient.sendBookingConfirmation({
               to: booking.user.email,
               bookingId: booking.id,
-              customerName: booking.user.name,
+              customerName: booking.customerName,
               excursionDate: new Date(booking.slot.date).toLocaleDateString('ru-RU', {
                 day: 'numeric',
                 month: 'long',

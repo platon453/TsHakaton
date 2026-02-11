@@ -71,10 +71,10 @@ CREATE TABLE "TariffSchedule" (
 );
 
 -- CreateIndex
-CREATE UNIQUE INDEX "User_email_key" ON "User"("email");
+-- CREATE UNIQUE INDEX "User_email_key" ON "User"("email");
 
--- CreateIndex
-CREATE INDEX "User_email_idx" ON "User"("email");
+-- -- CreateIndex
+-- CREATE INDEX "User_email_idx" ON "User"("email");
 
 -- CreateIndex
 CREATE INDEX "User_phone_idx" ON "User"("phone");

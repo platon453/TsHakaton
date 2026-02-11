@@ -1,5 +1,3 @@
-// Email клиент для отправки уведомлений
-
 import sgMail from '@sendgrid/mail'
 import nodemailer from 'nodemailer'
 

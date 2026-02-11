@@ -58,9 +58,7 @@ class AmoCRMClient {
       : ''
   }
 
-  /**
-   * Проверка что AmoCRM настроен
-   */
+
   isConfigured(): boolean {
     if (this.config.mode === 'demo') {
       return true // В DEMO режиме всегда готов
@@ -68,9 +66,6 @@ class AmoCRMClient {
     return !!(this.config.subdomain && this.config.accessToken)
   }
 
-  /**
-   * Создание или обновление контакта
-   */
   async createOrUpdateContact(params: CreateContactParams): Promise<AmoCRMContact> {
     const { name, phone, email } = params
 
@@ -94,20 +89,12 @@ class AmoCRMClient {
       }
     }
 
-    // Production режим - реальный AmoCRM API
+    
     try {
-      // Сначала ищем существующий контакт по email
       const searchUrl = `${this.baseUrl}/contacts?query=${encodeURIComponent(email)}`
       const searchResponse = await this.makeRequest(searchUrl, 'GET')
 
       let contactId: number
-
-      if (searchResponse._embedded?.contacts?.length > 0) {
-        // Контакт найден - обновляем
-        contactId = searchResponse._embedded.contacts[0].id
-        console.log('AmoCRM: контакт найден, обновляем', contactId)
-      } else {
-        // Создаем новый контакт
         const createData = [
           {
             name,
@@ -132,7 +119,6 @@ class AmoCRMClient {
 
         contactId = createResponse._embedded.contacts[0].id
         console.log('AmoCRM: контакт создан', contactId)
-      }
 
       return {
         id: contactId,
@@ -144,18 +130,16 @@ class AmoCRMClient {
     }
   }
 
-  /**
-   * Создание сделки
-   */
+  
   async createDeal(params: CreateDealParams): Promise<AmoCRMDeal> {
     const { name, price, contactId, customFields } = params
 
-    // В DEMO режиме возвращаем фейковую сделку
+   
     if (this.config.mode === 'demo') {
       const fakeId = Math.floor(Math.random() * 1000000)
       const statusId = parseInt(process.env.AMOCRM_STATUS_BOOKED || '142') || 142
       
-      // Импортируем логгер
+     
       const { amocrmLogger } = await import('./amocrm-logger')
       amocrmLogger.log('deal_created', {
         dealId: fakeId,
@@ -174,7 +158,7 @@ class AmoCRMClient {
       }
     }
 
-    // Production режим
+
     try {
       const pipelineId = parseInt(process.env.AMOCRM_PIPELINE_ID || '0')
       const statusId = parseInt(process.env.AMOCRM_STATUS_BOOKED || '0')
@@ -208,15 +192,12 @@ class AmoCRMClient {
     }
   }
 
-  /**
-   * Обновление статуса сделки
-   */
+
   async updateDealStatus(dealId: number, statusId?: number): Promise<void> {
-    // В DEMO режиме просто логируем
+ 
     if (this.config.mode === 'demo') {
       const newStatusId = statusId || parseInt(process.env.AMOCRM_STATUS_PAID || '143')
       
-      // Импортируем логгер
       const { amocrmLogger } = await import('./amocrm-logger')
       amocrmLogger.log('status_changed', {
         dealId,
@@ -228,7 +209,7 @@ class AmoCRMClient {
       return
     }
 
-    // Production режим
+ 
     try {
       const newStatusId = statusId || parseInt(process.env.AMOCRM_STATUS_PAID || '0')
 
@@ -245,9 +226,7 @@ class AmoCRMClient {
     }
   }
 
-  /**
-   * Формирование кастомных полей
-   */
+
   private buildCustomFields(fields: CreateDealParams['customFields']) {
     const customFields = []
 
@@ -300,12 +279,7 @@ class AmoCRMClient {
     return customFields
   }
 
-  /**
-   * Выполнение запроса к API AmoCRM
-   */
-  /**
- * Выполнение запроса к API AmoCRM
- */
+ 
 private async makeRequest(url: string, method: string, data?: any): Promise<any> {
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',

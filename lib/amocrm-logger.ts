@@ -1,4 +1,4 @@
-// Логгер для AmoCRM операций
+
 
 interface AmoCRMLog {
   timestamp: string
